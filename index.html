@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Love You Ammu Animation</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fcd87d;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    /* Falling letters container */
+    .falling {
+      display: flex;
+      font-size: 80px;
+      font-weight: bold;
+      color: #6a1b9a;
+      align-items: flex-end;
+    }
+
+    .heart {
+      color: red;
+      font-size: 90px;
+      display: inline-block;
+    }
+
+    .ammu {
+      margin-left: 25px; /* spacing between YOU and AMMU */
+    }
+
+    .letter {
+      opacity: 0;
+      transform: translateY(-200px);
+      animation: drop 1s ease-out forwards;
+    }
+
+    /* Falling order for each letter */
+    .letter:nth-child(1) { animation-delay: 0.3s; }  /* I */
+    .letter:nth-child(2) { animation-delay: 0.8s; }  /* ❤ */
+    .letter:nth-child(3) { animation-delay: 1.3s; }  /* Y */
+    .letter:nth-child(4) { animation-delay: 1.8s; }  /* O */
+    .letter:nth-child(5) { animation-delay: 2.3s; }  /* U */
+    .ammu .letter:nth-child(1) { animation-delay: 3.0s; } /* A */
+    .ammu .letter:nth-child(2) { animation-delay: 3.5s; } /* M */
+    .ammu .letter:nth-child(3) { animation-delay: 4.0s; } /* M */
+    .ammu .letter:nth-child(4) { animation-delay: 4.5s; } /* U */
+
+    @keyframes drop {
+      0% { opacity: 0; transform: translateY(-200px); }
+      60% { opacity: 1; transform: translateY(20px); }
+      80% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Final full text */
+    .final {
+      font-size: 90px;
+      font-weight: bold;
+      color: #6a1b9a;
+      opacity: 0;
+      margin-top: 40px;
+      animation: showFinal 1s ease-out forwards;
+      animation-delay: 6s; /* after last falling letter */
+    }
+
+    .final .heart {
+      color: red;
+      font-size: 100px;
+    }
+
+    @keyframes showFinal {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Falling animation letters -->
+  <div class="falling">
+    <span class="letter">I</span>
+    <span class="letter heart">❤</span>
+    <span class="letter">Y</span>
+    <span class="letter">O</span>
+    <span class="letter">U</span>
+    <div class="ammu">
+      <span class="letter">A</span>
+      <span class="letter">M</span>
+      <span class="letter">M</span>
+      <span class="letter">U</span>
+    </div>
+  </div>
+
+  <!-- Final reveal word -->
+  <div class="final">
+    I <span class="heart">❤</span> YOU AMMU
+  </div>
+</body>
+</html>
